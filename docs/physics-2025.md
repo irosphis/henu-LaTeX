@@ -38,7 +38,7 @@
 
 ## 工程维护与复核
 
-`main.tex` 编排封面、摘要、目录、正文与附录，`profiles/physics-2025.tex` 设置版式。论文内容在 `contents/physics-2025/`，封面校名图在 `figures/henu-wordmark-2025.jpg`。旧入口 `physics-2025.tex` 仍可编译同一份论文。
+`main.tex` 编排封面、摘要、目录、正文与附录，`profiles/physics-2025.tex` 设置版式。论文内容在 `contents/physics-2025/`，封面校名图在 `figures/henu-wordmark-2025.jpg`。
 
 使用 README 所列 XeLaTeX 和 BibTeX 流程编译后，示例共 11 页，依次为封面、中英文摘要、目录、两章正文、结论、参考文献、致谢及两页附录。已核对正文页码、交叉引用、文献顺序与附录续表。初次适配时另以双行题目、两页目录、第二个附录和 Fandol/TeX Gyre 字体测试排版。
 

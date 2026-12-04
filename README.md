@@ -37,5 +37,3 @@ xelatex -halt-on-error main.tex
 | 引用的文献条目 | [BibTeX 文献库](contents/physics-2025/references.bib) |
 | 增减章节、调整顺序、启用或省略附录 | [主文件](main.tex) |
 | 封面布局、标题、页眉页脚等样式 | [学院版式配置](profiles/physics-2025.tex) |
-
-已有工程若使用 `physics-2025.tex` 作为主文件，也可继续编译同一份论文。
