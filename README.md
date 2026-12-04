@@ -1,5 +1,29 @@
 # 河南大学本科毕业论文 LaTeX 模板
 
+| 排版版本 | 主文件 | 产物 |
+| --- | --- | --- |
+| 物理与电子学院 2025 | `physics-2025.tex` | 学院版 PDF |
+| 软件学院 27 届（上游默认） | `main.tex` | 原版 PDF 和 Word |
+
+## 物理与电子学院 2025
+
+从 `contents/physics-2025/cover.tex` 填写题目、作者、学号、学院、专业、导师姓名、职称、单位和日期。正文示例为一阶低通电路的计算分析，摘要、章节、结论、文献库、致谢及可选附录均在同一目录。增加章节时，在 `physics-2025.tex` 中按顺序加入 `\input`。删除附录入口即可省去附录。
+
+在仓库根目录依次运行下面四条命令，生成 `physics-2025.pdf`。需要 XeLaTeX、BibTeX、ctex、gbt7714、unicode-math、TeX Gyre Termes Math、TikZ 等常见 TeX Live 宏包。Overleaf 中将主文件设为 `physics-2025.tex`，编译器选 XeLaTeX。
+
+```sh
+xelatex -halt-on-error physics-2025.tex
+bibtex physics-2025
+xelatex -halt-on-error physics-2025.tex
+xelatex -halt-on-error physics-2025.tex
+```
+
+Windows 有宋体、黑体与 Times New Roman 时使用系统字体。缺少相应字体时，中文使用 Fandol，西文使用 TeX Gyre Termes。校名图直接取自学院 Word 封面。原仓库的 `build*`、`make_word*` 和 `make_all*` 脚本面向软件学院入口。
+
+[学院排版依据、实测对照与维护说明](docs/physics-2025.md)
+
+## 软件学院 27 届
+
 版式按《河南大学软件学院毕业论文排版格式（27届）》与《论文样例1(优秀).docx》逐项复刻：
 - A4 纵向，页边距上 2.8 / 下 2.2 / 左 3.0 / 右 2.0 cm；
 - 正文宋体 / Times New Roman 小四（12pt）、1.5 倍行距、首行缩进 2 字符；

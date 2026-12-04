@@ -1,5 +1,6 @@
 # Compiled outputs & LaTeX build intermediates
 main.pdf
+physics-2025.pdf
 论文Word版.docx
 *.aux
 *.log

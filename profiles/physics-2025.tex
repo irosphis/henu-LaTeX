@@ -1,0 +1,147 @@
+% 河南大学物理与电子学院本科毕业论文（设计），2025 年 Word 样张。
+% 封面坐标来自 Word 实页，单位 bp（1/72 英寸），原点为纸张左上角。
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[bottom,perpage]{footmisc}
+\geometry{a4paper,top=25mm,bottom=25mm,left=30mm,right=30mm,
+  headheight=15bp,headsep=2bp,footskip=24bp}
+\setstretch{1}
+% ctex 在文档开始时重设标准字号；在其后设定正文的实际基线。
+\AddToHook{begindocument/end}{%
+  \let\physicsNormalSize\normalsize
+  \renewcommand{\normalsize}{\physicsNormalSize\fontsize{12bp}{23.4bp}\selectfont}%
+  \normalsize}
+\ctexset{autoindent=2\ccwd}
+\IfFontExistsTF{SimSun}{%
+  \newfontfamily\physicsFieldLatin{SimSun}
+  \newCJKfontfamily\physicsSong[AutoFakeBold=2.4]{SimSun}
+  \newCJKfontfamily\physicsHei[AutoFakeBold=2.4]{SimHei}
+}{%
+  \newfontfamily\physicsFieldLatin{FandolSong-Regular.otf}
+  \newCJKfontfamily\physicsSong[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \newCJKfontfamily\physicsHei[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+}
+\IfFontExistsTF{DengXian}{\newfontfamily\physicsPageFont{DengXian}}{\newcommand{\physicsPageFont}{\sffamily}}
+
+% 首行缩进 24 bp。正文实际行距约 23.4 bp，英文摘要单独使用 20.7 bp。
+\newcommand{\physicsheading}[1]{\physicsHei\bfseries\fontsize{#1bp}{23.4bp}\selectfont}
+\ctexset{
+  chapter={format=\centering\physicsheading{16},aftername=\enspace,
+    % Word 的 0.8/0.5 行段距，加上标题行和首行的内留白。
+    beforeskip=15.26bp,afterskip=23.5bp,fixskip=true,pagestyle=physicsbody},
+  section={format=\raggedright\physicsheading{14},aftername=\enspace,
+    beforeskip=9.7bp,afterskip=9.7bp},
+  subsection={format=\raggedright\physicsheading{12},aftername=\enspace,
+    beforeskip=9.7bp,afterskip=9.7bp},
+  subsubsection={format=\raggedright\physicsheading{12},aftername=\enspace,
+    beforeskip=7.8bp,afterskip=7.8bp,afterindent=true,runin=false},
+}
+\setcounter{tocdepth}{2}
+\pdfstringdefDisableCommands{\def\quad{ }\def\hspace#1{ }\def\\{ }}
+\newcommand{\physicsPageNumber}[1][16.5bp]{\raisebox{#1}[0pt][0pt]{\physicsPageFont\fontsize{9bp}{10bp}\selectfont\thepage}}
+\fancypagestyle{physicsbody}{%
+  \fancyhf{}
+  \fancyhead[C]{\physicsSong\fontsize{9bp}{11bp}\selectfont 河南大学本科毕业论文（设计）}
+  \fancyfoot[C]{\physicsPageNumber}
+  \renewcommand{\headrulewidth}{0.75bp}}
+\fancypagestyle{physicstoc}{%
+  \fancyhf{}\fancyfoot[C]{\physicsPageNumber[18.3bp]}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{physicstocfirst}[physicstoc]{\fancyfoot[C]{\physicsPageNumber[6.2bp]}}
+
+\renewcommand{\contentsname}{目\hspace{2em}录}
+\tocloftpagestyle{physicstocfirst}
+\renewcommand{\cfttoctitlefont}{\hfill\physicsheading{18}}
+\setlength{\cftbeforetoctitleskip}{38.5bp}
+\setlength{\cftaftertoctitleskip}{28.9bp}
+\renewcommand{\cftchapfont}{\physicsHei}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftsecfont}{\physicsSong}
+\renewcommand{\cftsubsecfont}{\physicsSong}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\setlength{\cftsecindent}{21bp}
+\setlength{\cftsubsecindent}{42bp}
+\setlength{\cftbeforechapskip}{0bp}
+\renewcommand{\cftchapafterpnum}{\par\addvspace{3.9bp}}
+\renewcommand{\cftdotsep}{0.4}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecnumwidth}{3em}
+
+\newsavebox{\physicsFieldBox}
+\newcommand{\physicsCoverField}[3]{%
+  \put(149.1,-#1){\physicsHei\fontsize{16bp}{20bp}\selectfont
+    \makebox[88bp][s]{#2}：}%
+  \put(253,-#1){\makebox[184bp][c]{%
+    \sbox{\physicsFieldBox}{\physicsFieldLatin\physicsSong\fontsize{16bp}{20bp}\selectfont #3}%
+    \ifdim\wd\physicsFieldBox>184bp
+      \resizebox{184bp}{!}{\usebox{\physicsFieldBox}}%
+    \else\usebox{\physicsFieldBox}\fi}}%
+  \put(253,-#1){\rule[-2.8bp]{184bp}{0.8bp}}}
+\newcommand{\makephysicscover}{%
+  \thispagestyle{empty}
+  \AddToHookNext{shipout/foreground}{%
+    \setlength{\unitlength}{1bp}%
+    \put(297.64,-183.55){\makebox[0pt]{\includegraphics[width=193.2bp,height=51.6bp]{henu-wordmark-2025.jpg}}}%
+    \put(93.3,-231.0){\physicsSong\bfseries\fontsize{45bp}{50bp}\selectfont
+      \xeCJKsetup{PunctStyle=plain}本科毕业论文\kern-11.5bp（设计）}%
+    \put(297.64,-347.57){\makebox[0pt]{\parbox[t]{150mm}{\centering
+      \physicsHei\bfseries\fontsize{22bp}{30bp}\selectfont\thesistitle\par}}}%
+    \physicsCoverField{470.23}{作\hfill 者\hfill 姓\hfill 名}{\thesisauthor}%
+    \physicsCoverField{501.43}{作\hfill 者\hfill 学\hfill 号}{\thesisstudentid}%
+    \physicsCoverField{532.63}{所\hfill 在\hfill 学\hfill 院}{\thesiscollege}%
+    \physicsCoverField{563.83}{所\hfill 学\hfill 专\hfill 业}{\thesismajor}%
+    \physicsCoverField{595.03}{导\hfill 师\hfill 姓\hfill 名}{\thesisadvisor}%
+    \physicsCoverField{626.23}{导\hfill 师\hfill 职\hfill 称}{\thesisrank}%
+    \physicsCoverField{657.43}{导\hfill 师\hfill 单\hfill 位}{\thesisunit}%
+    \put(297.64,-743.98){\makebox[0pt]{\physicsheading{16}\thesisdate}}}%
+  \null\clearpage}
+
+\newcommand{\physicsAbstractTitle}[2][13.5bp]{%
+  \clearpage\thispagestyle{empty}
+  \vspace*{2.2bp}
+  {\centering\physicsheading{18}#2\par}\vspace{#1}}
+\renewcommand{\keywords}[1]{\par\addvspace{16bp}\noindent{\physicsHei\bfseries 关键词：}#1\par}
+\renewcommand{\keywordsen}[1]{\par\addvspace{16bp}\noindent\textbf{Key Words:} #1\par}
+
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
+\DeclareCaptionFont{physicscaption}{\physicsSong\bfseries\fontsize{10.5bp}{15.6bp}\selectfont}
+\DeclareCaptionFont{physicssub}{\physicsSong\fontsize{10.5bp}{15.6bp}\selectfont}
+\DeclareCaptionLabelSeparator{physicsgap}{\hspace{0.5em}}
+\DeclareCaptionLabelFormat{physicslabel}{#1#2}
+\captionsetup{labelformat=physicslabel,labelsep=physicsgap,justification=centering}
+\captionsetup[figure]{font=physicscaption,position=bottom}
+\captionsetup[table]{font=physicscaption,position=top}
+\captionsetup[subfigure]{font=physicssub,labelformat=parens}
+\newcommand{\physicsnote}[1]{\par{\raggedright\physicsSong\fontsize{9bp}{13bp}\selectfont 注：#1\par}}
+\AtBeginEnvironment{longtable}{\fontsize{10.5bp}{15.6bp}\selectfont}
+% 字体中 ① 至 ⑳ 连续；每页重编号。超过 20 时仍给出可读的编号。
+\DeclareRobustCommand{\physicsFootMark}[1]{%
+  \ifnum#1<21 {\physicsFieldLatin\symbol{\numexpr"245F+#1\relax}}%
+  \else (#1)\fi}
+\renewcommand{\thefootnote}{\protect\physicsFootMark{\arabic{footnote}}}
+\renewcommand{\footnotelayout}{\physicsSong\fontsize{9bp}{13bp}\selectfont}
+\interfootnotelinepenalty=10000
+
+% 选择所装 gbt7714 的 2005 顺序编码样式。v3 将 numerical 更名为 numeric。
+\newcommand{\physicsbibliography}{%
+  \ifcsname bibstyle@gbt7714-2005-numeric\endcsname
+    \bibliographystyle{gbt7714-2005-numeric}%
+  \else
+    \bibliographystyle{gbt7714-2005-numerical}%
+  \fi
+  \bibliography{contents/physics-2025/references}}
+\citestyle{super}
+\renewcommand{\upcite}[1]{\citep{#1}}
+\renewcommand{\bibsection}{\unnumberedchapter{参考文献}}
+\renewcommand{\bibfont}{\physicsSong\fontsize{10.5bp}{20.5bp}\selectfont}
+\setlength{\bibsep}{0pt}
+\AtBeginEnvironment{thebibliography}{\setlength{\labelsep}{0pt}}
+
+\newcommand{\physicsappendices}{%
+  \appendix
+  \ctexset{chapter/name={附录,},chapter/number=\Alph{chapter}}
+  \renewcommand{\theequation}{\thechapter\arabic{equation}}%
+  \renewcommand{\thefigure}{\thechapter\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter\arabic{table}}}

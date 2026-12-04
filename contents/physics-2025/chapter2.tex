@@ -1,0 +1,53 @@
+\chapter{幅频响应分析}
+\section{幅值计算}
+以正弦稳态条件下输出与输入的电压幅值之比定义增益 $G$。由阻抗分压可得式~\eqref{eq:gain}，相位则为 $-\arctan u$\upcite{horowitz}。
+\begin{equation}
+ G(u)=\frac{1}{\sqrt{1+u^2}}.
+ \label{eq:gain}
+\end{equation}
+
+\subsection{特征频率}
+图~\ref{fig:sweep} 并列给出增益与相位，横轴均为归一化频率。在 $u=1$ 处，幅值响应经过 $1/\sqrt{2}$，相位经过 $-45^\circ$。
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{.47\linewidth}
+    \centering
+    \begin{tikzpicture}[x=1.55cm,y=2cm,font=\fontsize{10.5bp}{13bp}\selectfont]
+      \draw[->] (-.1,0)--(2.36,0) node[right] {$u$};
+      \draw[->] (0,0)--(0,1.22) node[above] {$G$};
+      \foreach \u in {1,2} \draw (\u,0)--++(0,-.035) node[below]{\u};
+      \draw (0,1)--++(-.05,0) node[left]{1};
+      \draw[thick,domain=0:2.2,samples=50] plot (\x,{1/sqrt(1+\x*\x)});
+    \end{tikzpicture}
+    \caption{幅值}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.47\linewidth}
+    \centering
+    \begin{tikzpicture}[x=1.55cm,y=.032cm,font=\fontsize{10.5bp}{13bp}\selectfont]
+      \draw[->] (-.1,0)--(2.36,0) node[right] {$u$};
+      \draw[->] (0,-72)--(0,8) node[above] {$\varphi$（度）};
+      \foreach \u in {1,2} \draw (\u,0)--++(0,2) node[above]{\u};
+      \draw (0,-45)--++(-.05,0) node[left]{$-45$};
+      \draw[thick,domain=0:2.2,samples=50] plot (\x,{-atan(\x)});
+    \end{tikzpicture}
+    \caption{相位}
+  \end{subfigure}
+  \physicsnote{两条曲线由理想元件模型计算，横轴无量纲。}
+  \caption{一阶低通电路的归一化频率响应}\label{fig:sweep}
+\end{figure}
+
+表~\ref{tab:sample} 列出三个代表频率点的计算结果。
+\begin{table}[htbp]
+  \centering
+  \caption{代表频率点的电压增益}\label{tab:sample}
+  \begin{tabular}{ccc}
+    \toprule
+    归一化频率 $u$ & 频率 $f$（kHz） & 电压增益 $G$ \\
+    \midrule
+    0.1 & 0.159 & 0.995 \\
+    1.0 & 1.592 & 0.707 \\
+    10  & 15.92 & 0.100 \\
+    \bottomrule
+  \end{tabular}
+  \physicsnote{各列数值按显示位数分别取舍。}
+\end{table}

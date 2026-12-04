@@ -36,13 +36,13 @@
   \setCJKfamilyfont{zhkai}{KaiTi}
   \setCJKfamilyfont{zhfs}{FangSong}
 }{%
-  \setCJKmainfont{FandolSong}[BoldFont=FandolHei, ItalicFont=FandolKai]
-  \setCJKsansfont{FandolHei}
-  \setCJKmonofont{FandolFang}
-  \setCJKfamilyfont{zhsong}{FandolSong}
-  \setCJKfamilyfont{zhhei}{FandolHei}
-  \setCJKfamilyfont{zhkai}{FandolKai}
-  \setCJKfamilyfont{zhfs}{FandolFang}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}
+  \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
+  \setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+  \setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
 }
 \providecommand\songti{\CJKfamily{zhsong}}
 \providecommand\heiti{\CJKfamily{zhhei}}
@@ -51,7 +51,7 @@
 \IfFontExistsTF{Times New Roman}{%
   \setmainfont{Times New Roman}%
 }{%
-  \setmainfont{TeX Gyre Termes}%
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]%
 }
 
 % ---------- 页面几何（对应 Word 页面设置） ----------
@@ -208,6 +208,10 @@
   \chapter*{#1}%
   \addcontentsline{toc}{chapter}{#1}%
 }
+
+% 学院入口可复用以上导言，然后编排自己的正文。
+\providecommand{\HenuEndPreamble}{}
+\HenuEndPreamble
 
 \begin{document}
 

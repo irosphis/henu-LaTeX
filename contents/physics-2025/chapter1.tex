@@ -1,0 +1,15 @@
+\chapter{绪\quad 论}
+电容在不同频率下呈现不同的阻抗。将电阻与电容串联，并从电容两端取出信号，即可构成一阶低通电路。本文以该电路为例，说明如何由元件参数确定扫频范围，以及如何在同一张表中比较不同频率的幅值响应。
+
+\section{课题背景}
+低通电路可用于限制测量通道的带宽。分析时，首先应说明输出的取样位置以及信号源和负载的假设\upcite{sedra}。在示例中，输入由理想电压源提供，输出端视为空载\footnote{空载指分析中忽略外接仪表的输入电流。}。
+
+\subsection{截止频率}
+对电阻 $R$ 与电容 $C$，截止频率 $f_{\mathrm c}$ 由式~\eqref{eq:fc} 给出。本例取 $R=1.00\,\mathrm{k}\symup{\Omega}$、$C=100\,\mathrm{nF}$，计算得到 $f_{\mathrm c}\approx1.59\,\mathrm{kHz}$。
+\begin{equation}
+  f_{\mathrm c}=\frac{1}{2\pi RC}.
+  \label{eq:fc}
+\end{equation}
+
+\section{扫频范围}
+采用归一化频率 $u=f/f_{\mathrm c}$ 表示每一个测点。对同一组 $u$，元件参数的改变只影响对应的频率值。第二章将通带、转折处和衰减区的测点放在一起比较。
