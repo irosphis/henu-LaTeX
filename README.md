@@ -5,7 +5,7 @@
 ## 模板来源
 
 - **上游仓库**　本项目 fork 自河南大学软件学院本科毕业论文模板，物理与电子学院版从提交 `30e1167` 开始适配。[TIanle-art/henu-LaTeX](https://github.com/TIanle-art/henu-LaTeX) · [适配基线](https://github.com/TIanle-art/henu-LaTeX/commit/30e116750eac74f32e6a8e0db9ffb4d8403a2201)
-- **参考 Word 模板**　《物理与电子学院本科毕业（设计）论文模板-2025.docx》。封面校名图取自该文件，页边距、标题、正文行距及分节页码按文件样式和 Word 实际渲染核对。[原件校验值与版式对照](docs/physics-2025.md)
+- **参考 Word 模板**　[下载《物理与电子学院本科毕业（设计）论文模板-2025.docx》](https://raw.githubusercontent.com/irosphis/henu-LaTeX/main/docs/物理与电子学院本科毕业（设计）论文模板-2025.docx)
 - **软件学院旧版**　软件学院 27 届的原始模板、示例及 Word 导出工具保存在独立分支。[software-27 分支](https://github.com/irosphis/henu-LaTeX/tree/software-27)
 
 ## 编译
