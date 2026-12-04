@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Build PDF: xelatex twice (TOC and refs need two passes)
+set -e
 cd "$(dirname "$0")"
-xelatex -interaction=nonstopmode main.tex
-xelatex -interaction=nonstopmode main.tex
+
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
 echo "Done: main.pdf"

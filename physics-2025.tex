@@ -1,31 +1,3 @@
 % !TeX program = xelatex
-% 请从本文件编译。main.tex 提供文档类、字体、宏包和通用论文命令。
-\newcommand{\HenuEndPreamble}{\endinput}
-% 先加载顺序编码引文，再由共享导言加载 hyperref。
-\AddToHook{package/hyperref/before}{\RequirePackage{gbt7714}}
-\input{main}
-\input{profiles/physics-2025}
-\input{contents/physics-2025/cover}
-
-\begin{document}
-\hypersetup{pageanchor=false,pdftitle={\thesistitle},pdfauthor={\thesisauthor}}
-\pagestyle{empty}
-\makephysicscover
-\input{contents/physics-2025/abstract}
-\clearpage
-
-\pagenumbering{Roman}
-\hypersetup{pageanchor=true}
-\pagestyle{physicstoc}
-{\fontsize{12bp}{15.6bp}\selectfont\tableofcontents\clearpage}
-
-\pagenumbering{arabic}
-\pagestyle{physicsbody}
-\input{contents/physics-2025/chapter1}
-\input{contents/physics-2025/chapter2}
-\input{contents/physics-2025/conclusion}
-\physicsbibliography
-\input{contents/physics-2025/acknowledgement}
-% 无附录时，注释下一行即可。
-\input{contents/physics-2025/appendix}
-\end{document}
+% 兼容旧版学院入口；论文结构在 main.tex 中维护。
+\input{main.tex}

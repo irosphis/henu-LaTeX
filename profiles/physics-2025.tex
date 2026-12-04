@@ -1,5 +1,72 @@
 % 河南大学物理与电子学院本科毕业论文（设计），2025 年 Word 样张。
 % 封面坐标来自 Word 实页，单位 bp（1/72 英寸），原点为纸张左上角。
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+  \setCJKsansfont{SimHei}
+  \setCJKmonofont{FangSong}
+  \setCJKfamilyfont{zhsong}{SimSun}
+  \setCJKfamilyfont{zhhei}{SimHei}
+  \setCJKfamilyfont{zhkai}{KaiTi}
+  \setCJKfamilyfont{zhfs}{FangSong}
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}
+  \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
+  \setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+  \setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+}
+\providecommand\songti{\CJKfamily{zhsong}}
+\providecommand\heiti{\CJKfamily{zhhei}}
+\providecommand\kaishu{\CJKfamily{zhkai}}
+\providecommand\fangsong{\CJKfamily{zhfs}}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]%
+}
+
+\usepackage{geometry,setspace,fancyhdr,tocloft}
+\usepackage{amsmath,amssymb,graphicx,booktabs,etoolbox,caption,subcaption}
+\graphicspath{{figures/}}
+\raggedbottom
+\clubpenalty=0 \widowpenalty=0
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{0.5pt}
+\AtBeginEnvironment{tabular}{\zihao{5}\renewcommand{\arraystretch}{1.25}}
+
+\usepackage{enumitem}
+\setlist[enumerate]{nosep, leftmargin=2\ccwd, labelsep=0.5em, label=\arabic*.}
+\setlist[itemize]{nosep, leftmargin=2\ccwd, labelsep=0.5em}
+
+% ---------- 代码块（五号 10.5pt，单倍行距，左对齐无缩进，支持中英文混排） ----------
+\usepackage{listings}
+\makeatletter
+\def\lst@lettertrue{\let\lst@ifletter\iffalse} % 避免 XeLaTeX 下英文紧邻中文注释时乱序
+\makeatother
+\lstset{
+  basicstyle=\fontsize{10.5pt}{13pt}\selectfont\rmfamily\songti,
+  columns=flexible,
+  keepspaces=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  extendedchars=false,
+  tabsize=4,
+  xleftmargin=0pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\usepackage{gbt7714}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+}
+
 \usepackage{unicode-math}
 \setmathfont{texgyretermes-math.otf}
 \usepackage{longtable}
@@ -28,7 +95,7 @@
 % 首行缩进 24 bp。正文实际行距约 23.4 bp，英文摘要单独使用 20.7 bp。
 \newcommand{\physicsheading}[1]{\physicsHei\bfseries\fontsize{#1bp}{23.4bp}\selectfont}
 \ctexset{
-  chapter={format=\centering\physicsheading{16},aftername=\enspace,
+  chapter={name={第,章},number=\arabic{chapter},format=\centering\physicsheading{16},aftername=\enspace,
     % Word 的 0.8/0.5 行段距，加上标题行和首行的内留白。
     beforeskip=15.26bp,afterskip=23.5bp,fixskip=true,pagestyle=physicsbody},
   section={format=\raggedright\physicsheading{14},aftername=\enspace,
@@ -51,6 +118,8 @@
 \fancypagestyle{physicstocfirst}[physicstoc]{\fancyfoot[C]{\physicsPageNumber[6.2bp]}}
 
 \renewcommand{\contentsname}{目\hspace{2em}录}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
 \tocloftpagestyle{physicstocfirst}
 \renewcommand{\cfttoctitlefont}{\hfill\physicsheading{18}}
 \setlength{\cftbeforetoctitleskip}{38.5bp}
@@ -102,8 +171,8 @@
   \clearpage\thispagestyle{empty}
   \vspace*{2.2bp}
   {\centering\physicsheading{18}#2\par}\vspace{#1}}
-\renewcommand{\keywords}[1]{\par\addvspace{16bp}\noindent{\physicsHei\bfseries 关键词：}#1\par}
-\renewcommand{\keywordsen}[1]{\par\addvspace{16bp}\noindent\textbf{Key Words:} #1\par}
+\newcommand{\keywords}[1]{\par\addvspace{16bp}\noindent{\physicsHei\bfseries 关键词：}#1\par}
+\newcommand{\keywordsen}[1]{\par\addvspace{16bp}\noindent\textbf{Key Words:} #1\par}
 
 \renewcommand{\theequation}{\thechapter-\arabic{equation}}
 \DeclareCaptionFont{physicscaption}{\physicsSong\bfseries\fontsize{10.5bp}{15.6bp}\selectfont}
@@ -111,9 +180,9 @@
 \DeclareCaptionLabelSeparator{physicsgap}{\hspace{0.5em}}
 \DeclareCaptionLabelFormat{physicslabel}{#1#2}
 \captionsetup{labelformat=physicslabel,labelsep=physicsgap,justification=centering}
-\captionsetup[figure]{font=physicscaption,position=bottom}
-\captionsetup[table]{font=physicscaption,position=top}
-\captionsetup[subfigure]{font=physicssub,labelformat=parens}
+\captionsetup[figure]{font=physicscaption,position=bottom,skip=6pt}
+\captionsetup[table]{font=physicscaption,position=top,aboveskip=16.3pt,belowskip=6pt}
+\captionsetup[subfigure]{font=physicssub,labelformat=parens,labelsep=space,position=bottom,skip=4pt}
 \newcommand{\physicsnote}[1]{\par{\raggedright\physicsSong\fontsize{9bp}{13bp}\selectfont 注：#1\par}}
 \AtBeginEnvironment{longtable}{\fontsize{10.5bp}{15.6bp}\selectfont}
 % 字体中 ① 至 ⑳ 连续；每页重编号。超过 20 时仍给出可读的编号。
@@ -133,7 +202,7 @@
   \fi
   \bibliography{contents/physics-2025/references}}
 \citestyle{super}
-\renewcommand{\upcite}[1]{\citep{#1}}
+\newcommand{\upcite}[1]{\citep{#1}}
 \renewcommand{\bibsection}{\unnumberedchapter{参考文献}}
 \renewcommand{\bibfont}{\physicsSong\fontsize{10.5bp}{20.5bp}\selectfont}
 \setlength{\bibsep}{0pt}

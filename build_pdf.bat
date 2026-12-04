@@ -2,38 +2,35 @@
 setlocal
 cd /d "%~dp0"
 
-set "XELATEX="
-for /f "delims=" %%I in ('where xelatex 2^>nul') do (
-    if not defined XELATEX set "XELATEX=%%I"
-)
-if not defined XELATEX if exist "%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe" (
-    set "XELATEX=%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe"
-)
-if not defined XELATEX (
-    echo [ERROR] xelatex not found. Please install MiKTeX or TeX Live.
-    if /i not "%~1"=="--nopause" pause
-    exit /b 1
-)
+where xelatex >nul 2>&1
+if errorlevel 1 set "PATH=%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64;%PATH%"
+where xelatex >nul 2>&1 || goto :missing
+where bibtex >nul 2>&1 || goto :missing
 
-if exist "main.pdf" del /f /q "main.pdf"
-
-echo [1/2] Running XeLaTeX pass 1...
-"%XELATEX%" -interaction=nonstopmode main.tex >nul
-if not exist "main.pdf" (
-    echo [ERROR] XeLaTeX pass 1 failed. Check main.log for details:
-    powershell -NoProfile -Command "if (Test-Path main.log) { Get-Content main.log -Tail 25 }"
-    if /i not "%~1"=="--nopause" pause
-    exit /b 1
-)
-
-echo [2/2] Running XeLaTeX pass 2 (updating TOC and cross-references)...
-"%XELATEX%" -interaction=nonstopmode main.tex >nul
-if not exist "main.pdf" (
-    echo [ERROR] XeLaTeX pass 2 failed. Please check main.log.
-    if /i not "%~1"=="--nopause" pause
-    exit /b 1
-)
-
-echo [OK] PDF built successfully: %CD%\main.pdf
+call :latex || goto :failed
+bibtex main || goto :failed
+call :latex || goto :failed
+call :latex || goto :failed
+echo [OK] Built main.pdf
 if /i not "%~1"=="--nopause" pause
 exit /b 0
+
+:latex
+rem A fresh log distinguishes a completed MiKTeX run from an old PDF.
+if exist main.log del /q main.log
+if exist main.log exit /b 1
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+if not errorlevel 1 exit /b 0
+if not exist main.pdf exit /b 1
+if not exist main.log exit /b 1
+findstr /L /C:"Output written on main.pdf" main.log >nul
+exit /b %errorlevel%
+
+:missing
+echo [ERROR] Install XeLaTeX and BibTeX with TeX Live or MiKTeX.
+goto :error
+:failed
+echo [ERROR] Build failed. Check main.log and main.blg for details.
+:error
+if /i not "%~1"=="--nopause" pause
+exit /b 1

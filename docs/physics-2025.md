@@ -38,18 +38,8 @@
 
 ## 工程维护与复核
 
-本次基线是 `irosphis/henu-LaTeX` 的 `main` 分支提交 `30e116750eac74f32e6a8e0db9ffb4d8403a2201`，核对时与父仓库 `TIanle-art/henu-LaTeX` 的 HEAD 一致。
+`main.tex` 编排封面、摘要、目录、正文与附录，`profiles/physics-2025.tex` 设置版式。论文内容在 `contents/physics-2025/`，封面校名图在 `figures/henu-wordmark-2025.jpg`。旧入口 `physics-2025.tex` 仍可编译同一份论文。
 
-`physics-2025.tex` 调用原 `main.tex` 的文档类、字体、通用宏包及论文命令，在导言末尾返回学院入口，再载入 `profiles/physics-2025.tex`。学院内容放在 `contents/physics-2025/`。校名图片位于 `figures/henu-wordmark-2025.jpg`，来自用户提供的学院模板。同步上游时优先检查 `main.tex` 导言末尾的 `\HenuEndPreamble` 及字体设置。
+使用 README 所列 XeLaTeX 和 BibTeX 流程编译后，示例共 11 页，依次为封面、中英文摘要、目录、两章正文、结论、参考文献、致谢及两页附录。已核对正文页码、交叉引用、文献顺序与附录续表。初次适配时另以双行题目、两页目录、第二个附录和 Fandol/TeX Gyre 字体测试排版。
 
-在 Windows、TeX Live 2026 下运行 README 所列的 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX 流程。成稿 11 页，依次为封面、中英文摘要、目录、两章正文、结论、参考文献、致谢及两页附录。复核了交叉引用、文献顺序、附录续表和页码。额外用双行题目、两页目录、第二个附录和 Fandol/TeX Gyre 字体路径测试了边界情况。
-
-软件学院的 `main.tex` 也用 XeLaTeX 编译了两遍。在本机字体下，原提交与改造后的 12 页 PDF 逐字位置和字号一致。`tools/make_word.py` 仍走软件学院的导出流程；用 Pandoc 3.14 比较两次导出的 DOCX，其正文 XML 一致。学院版的交付格式是 XeLaTeX PDF。
-
-在本地 fork 根目录可先检查补丁，再应用并查看改动。以下命令假定补丁放在仓库的上一级目录。
-
-```sh
-git apply --check ../henu-physics-2025.patch
-git apply ../henu-physics-2025.patch
-git status --short
-```
+原软件学院模板、Word 导出脚本及其样式文件见 [software-27 分支](https://github.com/irosphis/henu-LaTeX/tree/software-27)。两个学院的排版依据和适用范围见 [README](../README.md)。
