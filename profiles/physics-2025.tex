@@ -82,10 +82,13 @@
   \normalsize}
 \ctexset{autoindent=2\ccwd}
 \IfFontExistsTF{SimSun}{%
+  \newcommand{\physicsCoverTextRaise}{0bp}
   \newfontfamily\physicsFieldLatin{SimSun}
   \newCJKfontfamily\physicsSong[AutoFakeBold=2.4]{SimSun}
   \newCJKfontfamily\physicsHei[AutoFakeBold=2.4]{SimHei}
 }{%
+  % 同字号的 Fandol 宋体字形略低，抬高填值以留出与宋体相近的字底空隙。
+  \newcommand{\physicsCoverTextRaise}{1.2bp}
   \newfontfamily\physicsFieldLatin{FandolSong-Regular.otf}
   \newCJKfontfamily\physicsSong[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
   \newCJKfontfamily\physicsHei[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
@@ -142,11 +145,11 @@
 \newcommand{\physicsCoverField}[3]{%
   \put(149.1,-#1){\physicsHei\fontsize{16bp}{20bp}\selectfont
     \makebox[88bp][s]{#2}：}%
-  \put(253,-#1){\makebox[184bp][c]{%
+  \put(253,-#1){\raisebox{\physicsCoverTextRaise}{\makebox[184bp][c]{%
     \sbox{\physicsFieldBox}{\physicsFieldLatin\physicsSong\fontsize{16bp}{20bp}\selectfont #3}%
     \ifdim\wd\physicsFieldBox>184bp
       \resizebox{184bp}{!}{\usebox{\physicsFieldBox}}%
-    \else\usebox{\physicsFieldBox}\fi}}%
+    \else\usebox{\physicsFieldBox}\fi}}}%
   \put(253,-#1){\rule[-2.8bp]{184bp}{0.8bp}}}
 \newcommand{\makephysicscover}{%
   \thispagestyle{empty}
